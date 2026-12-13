@@ -2,35 +2,22 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abfahrten</title>
-  <style>
-    body {
-      margin: 0; background: #2c3e50; color: white; font-family: sans-serif;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #2980b9;
-      padding: 10px 20px;
-      font-size: 1.2rem;
-    }
-    iframe {
-      width: 100%;
-      height: calc(100vh - 50px);
-      border: none;
-    }
-  </style>
+  <link rel="stylesheet" href="kiosk.css">
 </head>
-<body>
+<body data-reload="30">
 
   <div class="topbar">
-    <button onclick="window.location.href='index.html'" style="font-size: 1rem;">🔙 Zurück</button>
-    <span id="clock">🕒</span>
+    <button class="back" type="button">🔙 Zurück</button>
+    <span class="page-title">🚆 Abfahrten Petershausen</span>
+    <span class="clock"><span class="clock-time" id="clock-time"></span></span>
   </div>
 
-  <iframe src="https://dbf.finalrewind.org/Petershausen%28Obb%29?typ=ab&zeilen=10"></iframe>
+  <div class="content">
+    <iframe src="https://dbf.finalrewind.org/Petershausen%28Obb%29?typ=ab&amp;zeilen=10" title="Abfahrten"></iframe>
+  </div>
 
-
+  <script src="kiosk.js"></script>
 </body>
 </html>

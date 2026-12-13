@@ -1,0 +1,63 @@
+/* Gemeinsames Layout für alle Kiosk-Seiten */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #2c3e50;
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: #2980b9;
+  padding: 10px 20px;
+  flex-shrink: 0;
+}
+
+.clock {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.clock-time { font-size: 2.6rem; font-weight: 700; }
+.clock-date { font-size: 1.4rem; opacity: 0.9; }
+
+.page-title { font-size: 1.8rem; font-weight: 700; }
+
+.back {
+  font-size: 1.4rem;
+  min-height: 56px;
+  padding: 8px 24px;
+  background: #1abc9c;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.back:active { background: #16a085; }
+
+.content {
+  flex: 1;
+  min-height: 0;
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
