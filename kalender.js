@@ -61,14 +61,14 @@
       if (t.ganztag) {
         // Mehrtägige Termine an jedem Tag zeigen
         for (var d = lokal(t.start), e = lokal(t.ende); d < e; d.setDate(d.getDate() + 1)) {
-          add(new Date(d), { t: t, zeit: 'ganztägig', sort: '' });
+          add(new Date(d), { t: t, sort: '' });
         }
       } else {
         var s = new Date(t.start), en = new Date(t.ende);
         if (en <= jetzt) return; // vorbei
         var tag = new Date(s); tag.setHours(0, 0, 0, 0);
         if (tag < heute) tag = new Date(heute);
-        add(tag, { t: t, zeit: s < heute ? 'bis ' + zeit(en) : zeit(s), sort: s.toISOString() });
+        add(tag, { t: t, zeit: s < heute ? 'bis' : zeit(s), bis: s < heute ? zeit(en) : '–' + zeit(en), sort: s.toISOString() });
       }
     });
 
@@ -79,15 +79,33 @@
     var anzahl = 0;
     keys.some(function (k) {
       var tag = tageMap[k];
+      var istHeute = k === tagKey(heute);
       tag.liste.sort(function (a, b) { return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0; });
-      var gruppe = el('section', 'kal-tag');
-      gruppe.appendChild(el('h2', 'kal-datum' + (k === tagKey(heute) ? ' heute' : ''), tagLabel(tag.datum, heute)));
+
+      var gruppe = el('section', 'kal-tag' + (istHeute ? ' heute' : ''));
+      var kopf = el('div', 'kal-kopf');
+      kopf.appendChild(el('span', 'kal-tagnr', String(tag.datum.getDate())));
+      var name = el('span', 'kal-tagname');
+      var label = tagLabel(tag.datum, heute);
+      name.appendChild(el('b', null, label.length < 8 ? label : tag.datum.toLocaleDateString('de-DE', { weekday: 'long' })));
+      var monat = tag.datum.toLocaleDateString('de-DE', { month: 'long' });
+      name.appendChild(el('small', null, label.length < 8
+        ? tag.datum.toLocaleDateString('de-DE', { weekday: 'long' }) + ' · ' + monat
+        : monat));
+      kopf.appendChild(name);
+      gruppe.appendChild(kopf);
+
       tag.liste.forEach(function (x) {
         if (max && anzahl >= max) return;
         anzahl++;
-        var row = el('div', 'kal-termin');
-        row.style.borderLeftColor = x.t.farbe || '#1abc9c';
-        row.appendChild(el('span', 'kal-zeit', x.zeit));
+        var row = el('div', 'kal-termin' + (x.t.ganztag ? ' ganztag' : ''));
+        row.style.setProperty('--farbe', x.t.farbe || '#1abc9c');
+        if (!x.t.ganztag) {
+          var z = el('span', 'kal-zeit');
+          z.appendChild(el('b', null, x.zeit));
+          if (x.bis) z.appendChild(el('small', null, x.bis));
+          row.appendChild(z);
+        }
         var info = el('span', 'kal-info');
         info.appendChild(el('span', 'kal-titel', x.t.titel || '(ohne Titel)'));
         if (x.t.ort) info.appendChild(el('span', 'kal-ort', '📍 ' + x.t.ort));

@@ -65,42 +65,100 @@ iframe {
 /* Familienkalender */
 .kal-liste {
   overflow-y: auto;
-  padding: 10px 24px 24px;
+  padding: 20px;
   box-sizing: border-box;
+  columns: 2 440px;
+  column-gap: 20px;
 }
-.kal-tag { margin-bottom: 18px; }
-.kal-datum {
-  font-size: 1.6rem;
-  margin: 12px 0 8px;
-  color: #9fd3f5;
+.kal-tag {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  display: inline-block; /* Safari: Spaltenumbruch zuverlässig vermeiden */
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+  padding: 18px 20px 12px;
+  background: #1c2c3b;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
 }
-.kal-datum.heute { color: #1abc9c; }
+.kal-tag.heute { border-color: #1abc9c; }
+
+.kal-kopf {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.kal-tagnr {
+  flex-shrink: 0;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #2c3e50;
+  font-size: 1.8rem; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.heute .kal-tagnr { background: #1abc9c; }
+.kal-tagname { display: flex; flex-direction: column; line-height: 1.15; }
+.kal-tagname b { font-size: 1.6rem; }
+.kal-tagname small { font-size: 1.05rem; opacity: 0.6; }
+.heute .kal-tagname b { color: #1abc9c; }
+
 .kal-termin {
   display: flex;
-  align-items: baseline;
-  gap: 18px;
-  background: #1c2c3b;
-  border-left: 8px solid #1abc9c;
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin-bottom: 8px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 4px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.kal-termin::before { /* Kalenderfarbe */
+  content: "";
+  align-self: stretch;
+  width: 6px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: var(--farbe);
 }
 .kal-zeit {
   flex-shrink: 0;
-  min-width: 6.5em;
-  font-size: 1.4rem;
+  width: 4.2em;
+  display: flex; flex-direction: column;
   font-variant-numeric: tabular-nums;
-  opacity: 0.9;
+  line-height: 1.2;
 }
+.kal-zeit b { font-size: 1.35rem; }
+.kal-zeit small { font-size: 0.95rem; opacity: 0.55; }
 .kal-info { display: flex; flex-direction: column; min-width: 0; }
-.kal-titel { font-size: 1.7rem; font-weight: 600; }
-.kal-ort { font-size: 1.1rem; opacity: 0.75; margin-top: 4px; }
-.kal-hinweis { font-size: 1.4rem; opacity: 0.8; padding: 20px; text-align: center; }
+.kal-titel { font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+.kal-ort { font-size: 1.05rem; opacity: 0.6; margin-top: 3px; }
+
+/* Ganztägig: farbiges Band wie im Google-Kalender */
+.kal-termin.ganztag {
+  position: relative;
+  border-top: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 4px 0 8px;
+  background: var(--farbe);
+}
+.kal-termin.ganztag::before { display: none; }
+.kal-termin.ganztag .kal-titel { text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+
+.kal-hinweis { font-size: 1.4rem; opacity: 0.7; padding: 40px 20px; text-align: center; column-span: all; }
 
 /* Kompakte Variante in der Startseiten-Kachel */
-.kal-kompakt { padding: 4px 12px 12px; }
-.kal-kompakt .kal-datum { font-size: 1.2rem; margin: 8px 0 4px; }
-.kal-kompakt .kal-termin { gap: 10px; padding: 8px 10px; margin-bottom: 6px; border-left-width: 6px; }
-.kal-kompakt .kal-zeit { font-size: 1rem; min-width: 5.2em; }
-.kal-kompakt .kal-titel { font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kal-kompakt { columns: auto; padding: 12px; }
+.kal-kompakt .kal-tag { padding: 10px 12px 4px; margin-bottom: 10px; border-radius: 12px; background: #23364a; box-shadow: none; }
+.kal-kompakt .kal-kopf { gap: 10px; margin-bottom: 4px; }
+.kal-kompakt .kal-tagnr { width: 38px; height: 38px; font-size: 1.2rem; }
+.kal-kompakt .kal-tagname b { font-size: 1.15rem; }
+.kal-kompakt .kal-tagname small { font-size: 0.85rem; }
+.kal-kompakt .kal-termin { gap: 10px; padding: 6px 2px; }
+.kal-kompakt .kal-termin.ganztag { padding: 6px 10px; margin: 2px 0 6px; }
+.kal-kompakt .kal-zeit { width: 3.4em; }
+.kal-kompakt .kal-zeit b { font-size: 1rem; }
+.kal-kompakt .kal-zeit small { display: none; }
+.kal-kompakt .kal-titel { font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kal-kompakt .kal-ort { display: none; }
