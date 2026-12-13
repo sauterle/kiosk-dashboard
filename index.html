@@ -2,90 +2,71 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kiosk Dashboard - Wetter</title>
+  <link rel="stylesheet" href="kiosk.css">
   <style>
-    body {
-      margin: 0; padding: 0;
-      font-family: sans-serif;
-      background: #2c3e50;
-      color: white;
-    }
-
     .container {
+      flex: 1;
+      min-height: 0;
       display: flex;
-      height: 100vh;
       gap: 20px;
       padding: 20px;
       box-sizing: border-box;
     }
 
     .tile {
-      flex: 1;
-      background: #34495e;
+      position: relative;
+      min-width: 0;
+      background: #1c2c3b;
+      border: 2px solid #2980b9;
       border-radius: 15px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      border: 2px solid #2980b9;
-      transition: transform 0.2s;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.15s;
     }
-
-    .tile:hover {
-      transform: scale(1.02);
-    }
+    .tile:active { transform: scale(0.98); }
 
     .title {
       background: #2980b9;
       text-align: center;
-      padding: 20px;
-      font-size: 1.5rem;
-      font-weight: bold;
+      padding: 14px;
+      font-size: 1.8rem;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
-    .preview,
-    .full-iframe {
-      flex: 1;
-      background: #1c2c3b;
-      display: flex;
-      flex-direction: column;
-    }
-
-    iframe {
-      border: none;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
+    /* Vorschau ist nicht bedienbar, Tipp öffnet die Detailseite */
+    .tile iframe { flex: 1; height: auto; pointer-events: none; }
   </style>
 </head>
-<body>
-  <div class="container">
+<body data-reload="30">
 
-    <div class="tile" style="flex: 5" onclick="location.href='wetter-radar.html'">
-      <div class="title">🌦️ Wetter</div>
-      <div class="preview">
-        <div class="full-iframe">
-          <iframe
-            src="https://www.wetteronline.de/wetterradar/petershausen?wrg=09704&wrn=Petershausen&wrx=48.30,11.53&wry=44.41,11.40&wrf=true&wrm=9">
-          </iframe>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="tile" style="flex: 2" onclick="location.href='wetter-forecast.html'">
-      <div class="title">☀️ Wettervorschau </div>
-      <div class="full-iframe">
-        <iframe
-                src="https://api.wetteronline.de/wetterwidget?gid=09704&modeid=FC3&seourl=petershausen&locationname=Petershausen&lang=de">
-        </iframe>
-      </div>
-    </div>
-
+  <div class="topbar">
+    <span class="clock">
+      <span class="clock-time" id="clock-time"></span>
+      <span class="clock-date" id="clock-date"></span>
+    </span>
   </div>
+
+  <div class="container">
+    <a class="tile" style="flex: 5" href="wetter-radar.html">
+      <div class="title">🌦️ Wetter</div>
+      <iframe title="Wetterradar" tabindex="-1"
+        src="https://www.wetteronline.de/wetterradar/petershausen?wrg=09704&amp;wrn=Petershausen&amp;wrx=48.30,11.53&amp;wry=44.41,11.40&amp;wrf=true&amp;wrm=9"></iframe>
+    </a>
+
+    <a class="tile" style="flex: 2" href="wetter-forecast.html">
+      <div class="title">☀️ Wettervorschau</div>
+      <iframe title="Wettervorschau" tabindex="-1"
+        src="https://api.wetteronline.de/wetterwidget?gid=09704&amp;modeid=FC3&amp;seourl=petershausen&amp;locationname=Petershausen&amp;lang=de"></iframe>
+    </a>
+  </div>
+
+  <script src="kiosk.js"></script>
 </body>
 </html>
