@@ -35,13 +35,17 @@
       background: #2980b9;
       text-align: center;
       padding: 14px;
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       font-weight: 700;
       flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Vorschau ist nicht bedienbar, Tipp öffnet die Detailseite */
     .tile iframe { flex: 1; height: auto; pointer-events: none; }
+    .tile .kal-liste { flex: 1; min-height: 0; overflow: hidden; }
   </style>
 </head>
 <body data-reload="30">
@@ -54,7 +58,7 @@
   </div>
 
   <div class="container">
-    <a class="tile" style="flex: 5" href="wetter-radar.html">
+    <a class="tile" style="flex: 3" href="wetter-radar.html">
       <div class="title">🌦️ Wetter</div>
       <iframe title="Wetterradar" tabindex="-1"
         src="https://www.wetteronline.de/wetterradar/petershausen?wrg=09704&amp;wrn=Petershausen&amp;wrx=48.30,11.53&amp;wry=44.41,11.40&amp;wrf=true&amp;wrm=9"></iframe>
@@ -65,8 +69,14 @@
       <iframe title="Wettervorschau" tabindex="-1"
         src="https://api.wetteronline.de/wetterwidget?gid=09704&amp;modeid=FC3&amp;seourl=petershausen&amp;locationname=Petershausen&amp;lang=de"></iframe>
     </a>
+
+    <a class="tile" style="flex: 3" href="kalender.html">
+      <div class="title">📅 Termine</div>
+      <div class="kal-liste kal-kompakt" id="termine" data-tage="7" data-max="8"></div>
+    </a>
   </div>
 
   <script src="kiosk.js"></script>
+  <script src="kalender.js"></script>
 </body>
 </html>
