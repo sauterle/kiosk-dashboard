@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Familienkalender</title>
+  <link rel="stylesheet" href="kiosk.css">
+</head>
+<body data-reload="30">
+
+  <div class="topbar">
+    <button class="back" type="button">🔙 Zurück</button>
+    <span class="page-title">📅 Familienkalender</span>
+    <span class="clock"><span class="clock-time" id="clock-time"></span></span>
+  </div>
+
+  <div class="content kal-liste" id="termine" data-tage="14"></div>
+
+  <script src="kiosk.js"></script>
+  <script src="kalender.js"></script>
+</body>
+</html>

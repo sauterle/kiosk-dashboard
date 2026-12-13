@@ -61,3 +61,46 @@ iframe {
   height: 100%;
   border: none;
 }
+
+/* Familienkalender */
+.kal-liste {
+  overflow-y: auto;
+  padding: 10px 24px 24px;
+  box-sizing: border-box;
+}
+.kal-tag { margin-bottom: 18px; }
+.kal-datum {
+  font-size: 1.6rem;
+  margin: 12px 0 8px;
+  color: #9fd3f5;
+}
+.kal-datum.heute { color: #1abc9c; }
+.kal-termin {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  background: #1c2c3b;
+  border-left: 8px solid #1abc9c;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+.kal-zeit {
+  flex-shrink: 0;
+  min-width: 6.5em;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+}
+.kal-info { display: flex; flex-direction: column; min-width: 0; }
+.kal-titel { font-size: 1.7rem; font-weight: 600; }
+.kal-ort { font-size: 1.1rem; opacity: 0.75; margin-top: 4px; }
+.kal-hinweis { font-size: 1.4rem; opacity: 0.8; padding: 20px; text-align: center; }
+
+/* Kompakte Variante in der Startseiten-Kachel */
+.kal-kompakt { padding: 4px 12px 12px; }
+.kal-kompakt .kal-datum { font-size: 1.2rem; margin: 8px 0 4px; }
+.kal-kompakt .kal-termin { gap: 10px; padding: 8px 10px; margin-bottom: 6px; border-left-width: 6px; }
+.kal-kompakt .kal-zeit { font-size: 1rem; min-width: 5.2em; }
+.kal-kompakt .kal-titel { font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kal-kompakt .kal-ort { display: none; }
